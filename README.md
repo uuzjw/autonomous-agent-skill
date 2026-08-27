@@ -1,0 +1,70 @@
+# Autonomous Agent Skill
+
+A **cross-tool, standard-format skill** that enforces an autonomous,
+self-directed working protocol on any AI coding agent.
+
+When invoked, the agent stops treating you as a steering wheel and instead:
+plans the work, explores the codebase, solves problems on its own, pushes
+through blockers, and only escalates to you when it is *genuinely* stuck on a
+decision only a human can make.
+
+## Example
+
+> "Rewrite the auth middleware, make it pass CI, and don't come back until it
+> works."
+
+With this skill, the agent will: read the middleware and its call sites →
+decompose the change → implement → run the auth test suite → debug failures on
+its own → report back only when done or truly blocked. No back-and-forth for
+every step.
+
+## Why
+
+Most agents default to asking too many questions or stopping at the first
+error. This skill re-calibrates that behavior with a concrete operating loop:
+
+- **Own the outcome** — the agent works toward a result, not a step list.
+- **Prefer action over asking** — default to doing; ask only when a wrong guess
+  is expensive or irreversible.
+- **Solve problems yourself** — reproduce → diagnose → try → research → escalate
+  *only* as a last resort.
+- **Never fake success** — no fabricated results; verification is mandatory.
+
+## Format
+
+This is a plain **Agent Skills** `SKILL.md` file with the standard
+frontmatter (`name` + `description`). No tool-specific extensions, so it is
+compatible out of the box with the major agents that support the open
+`SKILL.md` convention:
+
+| Tool | Install path |
+| --- | --- |
+| opencode | `~/.config/opencode/skill(s)/autonomous-agent/SKILL.md` or `.opencode/skill(s)/autonomous-agent/SKILL.md` |
+| Claude Code | `~/.claude/skills/autonomous-agent/SKILL.md` |
+| Agent Skills standard | `~/.agents/skills/autonomous-agent/SKILL.md` |
+
+opencode and Claude Code also auto-discover each other's skill folders, so one
+install often covers both.
+
+## Install
+
+Pick your tool's path from the table above and copy the folder in:
+
+```bash
+# example: install for opencode (global)
+mkdir -p ~/.config/opencode/skills
+cp -r autonomous-agent-skill ~/.config/opencode/skills/
+```
+
+Then **restart your agent** so it picks up the skill.
+
+## Files
+
+```
+autonomous-agent-skill/
+└── SKILL.md            # the skill itself (frontmatter + protocol body)
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
