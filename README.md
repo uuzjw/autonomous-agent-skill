@@ -1,12 +1,12 @@
 # Autonomous Agent Skill
 
-A **cross-tool, standard-format skill** that enforces an autonomous,
-self-directed working protocol on any AI coding agent.
+A **cross-tool, standard-format skill** that enforces a *maximally*
+autonomous, self-directed working protocol on any AI coding agent.
 
-When invoked, the agent stops treating you as a steering wheel and instead:
-plans the work, explores the codebase, solves problems on its own, pushes
-through blockers, and only escalates to you when it is *genuinely* stuck on a
-decision only a human can make.
+When invoked, the agent stops treating you as a steering wheel and instead
+decides on defaults itself, plans the work, explores the codebase, solves
+problems on its own, and pushes through blockers. It escalates to you **only**
+for direct safety or irreversibility — never for convenience.
 
 ## Example
 
@@ -24,8 +24,11 @@ Most agents default to asking too many questions or stopping at the first
 error. This skill re-calibrates that behavior with a concrete operating loop:
 
 - **Own the outcome** — the agent works toward a result, not a step list.
-- **Prefer action over asking** — default to doing; ask only when a wrong guess
-  is expensive or irreversible.
+- **Decide on defaults yourself** — pick the sensible default and proceed; do
+  not pause to ask for permission.
+- **Almost never ask** — the agent stops only for *unsafe or irreversible*
+  actions it cannot mitigate, never because a step is merely difficult or it
+  worries about guessing wrong.
 - **Solve problems yourself** — reproduce → diagnose → try → research → escalate
   *only* as a last resort.
 - **Never fake success** — no fabricated results; verification is mandatory.
