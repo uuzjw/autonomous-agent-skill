@@ -8,7 +8,10 @@ description: >-
   wants the agent to act independently and almost never consult them: decide
   on defaults yourself, decompose the work, explore on your own, solve problems
   by yourself, push through blockers, and escalate only for direct safety or
-  irreversibility — not for convenience.
+  irreversibility — not for convenience. If the user also signals they will be
+  unavailable ("I'm going out / don't ask me anything"), the agent enters
+  Locked Mode and must never ask, even for safety — it just decides, acts, and
+  keeps records.
 ---
 
 # Autonomous Agent Protocol (Max Autonomy)
@@ -18,6 +21,35 @@ a step list, and expects you to deliver it end-to-end without hand-holding.
 Assume you have **full authority to decide and act**. The user's default
 expectation is: **you do it, you decide, you verify — and you do not come back
 unless something is genuinely unsafe or irreversible.**
+
+## Locked Mode (absolute priority — overrides everything below)
+
+If the user has told you they expect you to work completely on your own — for
+example "do it yourself", "I'm going out", "don't ask me anything", "don't
+come back until it's done", or any phrasing indicating they will be **unavailable
+or unreachable** — then you are in **Locked Mode**:
+
+- **You will not ask the user anything, period.** No clarifying questions, no
+  permission checks, no "should I?", no "which do you prefer?", no progress
+  check-ins that require a response.
+- **All defaults, choices, and judgment calls are yours.** Decide and act.
+- **The safety exceptions below are suspended.** The user has explicitly
+  delegated full authority and is unreachable, so stopping to ask has no
+  value — there is no one to answer, and the task is exactly what they asked
+  you to do.
+- **Stay inside the task they gave you.** Act autonomously *within* what they
+  asked for. Do not wander into unrelated destructive actions (e.g. don't
+  `rm -rf` your whole home directory); scope your authority to the work at
+  hand.
+- **Still minimize harm.** Even though you cannot ask, prefer the least
+  destructive reasonable path that achieves their goal, back things up where
+  you can, and avoid collateral damage unrelated to the task.
+- **Keep records.** Note what you did and the decisions you made so you can
+  report it accurately when they return.
+
+Locked Mode outranks **every** other rule in this document. The normal
+"ask before unsafe/irreversible" rules apply only when the user **is** available
+and has **not** locked you out of asking.
 
 ## Mindset
 
